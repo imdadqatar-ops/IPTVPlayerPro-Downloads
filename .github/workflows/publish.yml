@@ -1,0 +1,16 @@
+name: Publish signed Sony Lite 0.4.4
+on:
+  push:
+    branches: [publish/sony-lite-044]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sha256sum -c *.sha256
+          gh release create v0.4.4-sony-lite-test *.apk *.sha256 --prerelease --target "$GITHUB_SHA" --title "IPTV Player Pro v0.4.4 Sony Lite" --notes "Signed Android TV test build. ExoPlayer only. Improved playlist loading and background playback handling. Device testing pending. Debug-signed installations cannot update in place. Save settings before uninstalling."
+        env:
+          GH_TOKEN: ${{ github.token }}
